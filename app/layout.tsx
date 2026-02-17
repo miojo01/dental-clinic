@@ -1,10 +1,21 @@
 import "./globals.css";
 import { Geist } from "next/font/google"; // Importação correta no Next.js 15/16
+import type { Metadata } from "next";
 
 const geistSans = Geist({
   subsets: ["latin"],
   variable: "--font-geist-sans",
 });
+
+export const metadata: Metadata = {
+  title: "Dra. Ana Carolina Bechel | Odontologia em Canoinhas",
+  description: "Odontologia de alta performance com foco em estética e bem-estar em Canoinhas.",
+  icons: {
+    // O "?v=1" força o navegador a limpar o cache e ler o novo ícone
+    icon: "/icon.svg?v=1", 
+    apple: "/icon.svg?v=1",
+  },
+};
 
 export default function RootLayout({
   children,
