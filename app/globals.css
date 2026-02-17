@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
+@theme {
+  /* Cores de Luxo */
+  --color-brand-teal: #0d9488;
+  --color-brand-dark: #0f172a;
+  --color-soft-bg: #fdfdfd; /* Um branco com um toque de calor */
+  --color-section-gray: #f8fafc; /* Para alternar seções */
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Substituímos o #ffffff puro por um tom mais confortável */
+  --background: #fcfcfc; 
+  --foreground: #1d1d1f;
+  --accent-soft: rgba(13, 148, 136, 0.05);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Suaviza as fontes para parecerem mais profissionais */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Adiciona um gradiente sutil de fundo para quebrar o branco */
+main {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(13, 148, 136, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.02) 0px, transparent 50%);
+}
+
+html {
+  scroll-behavior: smooth;
 }
